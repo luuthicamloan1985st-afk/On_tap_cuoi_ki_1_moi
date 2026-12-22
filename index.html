@@ -95,7 +95,7 @@ T(`Khoảng tứ phân vị là ${m(num(iq))}`,`Khoảng tứ phân vị là ${m
 // III.1 Hệ BPT
 {const X=10*R(2,5),Y=10*R(2,5),L2=10*R(3,5),L1=L2+10*R(1,2);
 es.push({stem:`Một xưởng làm hai loại sản phẩm I và II. Mỗi sản phẩm I cần 2 kg nguyên liệu và 1 giờ công, lãi ${L1} nghìn đồng. Mỗi sản phẩm II cần 1 kg nguyên liệu và 1 giờ công, lãi ${L2} nghìn đồng. Xưởng có ${2*X+Y} kg nguyên liệu và ${X+Y} giờ công.`,it:[
-[`Lập hệ bất phương trình với ${m('x,y')} là số sản phẩm I, II. Nếu làm ${X+5} sản phẩm I thì làm được nhiều nhất bao nhiêu sản phẩm II?`,[Y-10]],
+[`Nếu làm ${X+5} sản phẩm I thì làm được nhiều nhất bao nhiêu sản phẩm II?`,[Y-10]],
 ['Tính số tiền lãi lớn nhất (đơn vị: nghìn đồng).',[L1*X+L2*Y]]]})}
 // III.2 Toạ độ
 {const A=[R(-4,4),R(-4,4)],B=[R(-4,4),R(5,8)],G=[R(-2,2),R(-2,2)],C=[0,1].map(i=>3*G[i]-A[i]-B[i]);
@@ -119,7 +119,7 @@ function begin(){
  const radio=(n,val,txt)=>`<label><input type="radio" name="${n}" value="${val}"> ${txt}</label>`;
  $('exam').innerHTML='<h2>Phần I. Trắc nghiệm nhiều lựa chọn (4 điểm)</h2>'+ex.mc.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.q}${x.o.map((o,j)=>radio('m'+i,j,'ABCD'[j]+'. '+o)).join('')}</div>`).join('')+
  '<h2>Phần II. Đúng – Sai (3 điểm)</h2>'+ex.tf.map((x,i)=>`<div class="q tf"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<div>${'abcd'[j]}) ${t[0]}<br>${radio(`t${i}${j}`,1,'Đúng')}${radio(`t${i}${j}`,0,'Sai')}</div>`).join('')}</div>`).join('')+
- '<h2>Phần III. Tự luận (3 điểm)</h2>'+ex.es.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<p>${'ab'[j]}) ${t[0]}</p><textarea name="w${i}${j}" rows="3" placeholder="Trình bày lời giải"></textarea><input type="text" name="e${i}${j}" placeholder="Đáp số">`).join('')}</div>`).join('')+'<button id="send">Nộp bài</button>';
+ '<h2>Phần III. Trả lời ngắn (6 ý, mỗi ý 0,5 điểm)</h2>'+ex.es.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<p>${'ab'[j]}) ${t[0]}</p><input type="text" name="e${i}${j}" autocomplete="off" placeholder="${t[1].length>1?'Đáp án dạng x;y':'Điền đáp án (một số)'}">`).join('')}</div>`).join('')+'<button id="send">Nộp bài</button>';
  renderMathInElement($('exam'),{delimiters:[{left:'$',right:'$',display:false}]});
  for(const el of $('exam').querySelectorAll('input,textarea')){const val=st.ans[el.name];if(val!==undefined){if(el.type=='radio')el.checked=el.value===val;else el.value=val}}
  $('exam').oninput=$('exam').onchange=e=>{st.ans[e.target.name]=e.target.value;save()};
@@ -138,7 +138,7 @@ function submit(){
  const A=st.ans,n=s=>parseFloat(s.replace(',','.'));let c1=0,c2=0,c3=0;
  const p1=ex.mc.map((x,i)=>{const g=A['m'+i],ok=g!==undefined&&+g===x.a;c1+=ok;return`${i+1}:${g===undefined?'-':'ABCD'[g]}${ok?'✓':'✗'+'ABCD'[x.a]}`}).join(' | ');
  const p2=ex.tf.map((x,i)=>`Câu ${i+1}: `+x.it.map((t,j)=>{const g=A[`t${i}${j}`],ok=g!==undefined&&(g==='1')===t[1];c2+=ok;return'abcd'[j]+':'+(g===undefined?'-':g==='1'?'Đ':'S')+(ok?'✓':'✗')}).join(' ')).join(' | ');
- const p3=ex.es.map((x,i)=>x.it.map((t,j)=>{const g=(A[`e${i}${j}`]||'').replace(/[()\s]/g,''),parts=t[1].length>1?g.split(';'):[g];const ok=parts.length===t[1].length&&parts.every((s,k)=>Math.abs(n(s)-t[1][k])<0.001);c3+=ok;return`Câu ${i+1}${'ab'[j]} ${ok?'✓':'✗'} | Đáp số: ${g||'-'} (đúng: ${t[1].join(';')})\n${A[`w${i}${j}`]||''}`}).join('\n')).join('\n');
+ const p3=ex.es.map((x,i)=>x.it.map((t,j)=>{const g=(A[`e${i}${j}`]||'').replace(/[()\s]/g,''),parts=t[1].length>1?g.split(';'):[g];const ok=parts.length===t[1].length&&parts.every((s,k)=>Math.abs(n(s)-t[1][k])<0.001);c3+=ok;return`Câu ${i+1}${'ab'[j]} ${ok?'✓':'✗'} | Trả lời: ${g||'-'} (đúng: ${t[1].join(';')})`}).join('\n')).join('\n');
  st.data={type:'ck1',name:st.name,stuClass:st.cls,stuCode:st.id,examTitle:'Ôn tập CK1 ['+code(st.seed)+']',total:c1*.25+c2*.25+c3*.5,ptMC:c1*.25,ptTF:c2*.25,ptSA:c3*.5,violations:st.vio,durationSec:Math.round((Math.min(Date.now(),st.end)-st.end+5400000)/1000),time:new Date().toLocaleString('vi-VN'),p1,p2,p3};
  save();finish();
 }
@@ -147,7 +147,7 @@ function send(){const u=(window.APP_CONFIG||{}).gsheetsWebhookUrl;
  fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(st.data)}).then(()=>$('net').textContent='Đã gửi bài cho giáo viên.').catch(()=>$('net').textContent='Gửi lỗi, hãy kiểm tra mạng rồi bấm Gửi lại.')}
 function finish(){const d=st.data;$('start').hidden=true;$('bar').hidden=true;$('lock').style.display='none';$('exam').innerHTML='';$('wm').textContent='';
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- $('result').innerHTML=`<div class="q"><h2>Điểm: ${d.total.toFixed(2)}/10</h2>Phần I: ${d.ptMC}/4 · Phần II: ${d.ptTF}/3 · Phần III (chấm theo đáp số): ${d.ptSA}/3<p id="net">Đang gửi…</p><button id="re">Gửi lại</button></div>`;$('re').onclick=send;send()}
+ $('result').innerHTML=`<div class="q"><h2>Điểm: ${d.total.toFixed(2)}/10</h2>Phần I: ${d.ptMC}/4 · Phần II: ${d.ptTF}/3 · Phần III: ${d.ptSA}/3<p id="net">Đang gửi…</p><button id="re">Gửi lại</button></div>`;$('re').onclick=send;send()}
 $('go').onclick=()=>{const[name,cls,id]=['nm','cl','id'].map(i=>$(i).value.trim());if(!name||!cls||!id)return alert('Em hãy nhập đủ họ tên, lớp và mã học sinh.');
  st={name,cls,id,seed:[name,cls,id].join('|').toLowerCase(),ans:{},vio:0,end:Date.now()+5400000};save();full();begin()};
 $('back').onclick=()=>{full();$('lock').style.display='none';$('exam').classList.remove('blur')};
@@ -164,7 +164,7 @@ const T=[['5·NB','6·NB','6·TH','6·VD'],['11·NB','11·TH','11·TH','11·VD']
 const E=[['4·NB','4·TH'],['9-10·TH','9-10·VD'],['13·TH','13·VD']],tag=x=>`<span class="tag">[Bài ${x.replace('·',' – ')}]</span>`;
 $('pv').innerHTML='<h2>Phần I. Trắc nghiệm (16 câu, 4 điểm)</h2>'+e.mc.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${tag(L[i])} ${x.q}${x.o.map((o,j)=>`<div>${j===x.a?'✅ ':''}${'ABCD'[j]}. ${o}</div>`).join('')}</div>`).join('')+
 '<h2>Phần II. Đúng – Sai (3 câu, 12 ý, 3 điểm)</h2>'+e.tf.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<div>${'abcd'[j]}) ${tag(T[i][j])} ${t[0]} <b>(${t[1]?'Đúng':'Sai'})</b></div>`).join('')}</div>`).join('')+
-'<h2>Phần III. Tự luận (3 câu, 6 ý, 3 điểm)</h2>'+e.es.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<div>${'ab'[j]}) ${tag(E[i][j])} ${t[0]} <b>Đáp số: ${t[1].join('; ')}</b></div>`).join('')}</div>`).join('');tex($('pv'))}
+'<h2>Phần III. Trả lời ngắn (3 câu, 6 ý, 3 điểm)</h2>'+e.es.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<div>${'ab'[j]}) ${tag(E[i][j])} ${t[0]} <b>Đáp số: ${t[1].join('; ')}</b></div>`).join('')}</div>`).join('');tex($('pv'))}
 async function load(){const u=(window.APP_CONFIG||{}).gsheetsWebhookUrl,o=$('tbl');
 if(!u)return o.textContent='Chưa dán link /exec vào js/config.js.';o.textContent='Đang tải…';
 try{const r=await(await fetch(u+'?action=ck1&key='+encodeURIComponent($('key').value))).json();if(!r.ok)return o.textContent=r.error;
@@ -177,6 +177,3 @@ $('cp').onclick=()=>{$('link').select();document.execCommand('copy');$('cp').tex
 $('try').onclick=()=>window.open($('link').value);$('new').onclick=preview;$('pr').onclick=()=>window.print();$('load').onclick=load;
 $('mt').innerHTML=['Bài|Phần I (NB/TH/VD)|Phần II (ý)|Phần III (ý)|Điểm','1. Mệnh đề|1/0/0|||0,25','2. Tập hợp|0/0/1|||0,25','3. BPT bậc nhất hai ẩn|1/0/0|||0,25','4. Hệ BPT|||1/1/0|1,00','5. Giá trị lượng giác||1/0/0||0,25','6. Hệ thức lượng|0/0/1|1/1/1||1,00','7, 8. Vectơ, tổng và hiệu|1/2/0|||0,75','9, 10. Tích với số, toạ độ|1/1/0||0/1/1|1,50','11. Tích vô hướng|1/1/1|1/2/1||1,75','12. Số gần đúng, sai số|1/1/0|||0,50','13. Xu thế trung tâm|1/0/0|1/0/0|0/1/1|1,50','14. Độ phân tán|0/1/0|1/1/1||1,00'].map(r=>'<tr>'+r.split('|').map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');preview()}
 </script></body></html>
-
-
-
