@@ -100,7 +100,7 @@ es.push({stem:`Một xưởng làm hai loại sản phẩm I và II. Mỗi sản
 // III.2 Toạ độ
 {const A=[R(-4,4),R(-4,4)],B=[R(-4,4),R(5,8)],G=[R(-2,2),R(-2,2)],C=[0,1].map(i=>3*G[i]-A[i]-B[i]);
 es.push({stem:`Cho tam giác ${m('ABC')} với ${m(`A${pt(...A)},\\ B${pt(...B)},\\ C${pt(...C)}`)}. Nhập toạ độ dạng x;y`,it:[
-[`Tìm trọng tâm ${m('G')} của tam giác.`,G],[`Tìm điểm ${m('D')} sao cho ${m('ABCD')} là hình bình hành.`,[0,1].map(i=>A[i]+C[i]-B[i])]]})}
+[`Tìm trọng tâm ${m('G')} của tam giác.`,G],[`Điểm ${m('M')} thay đổi trên trục ${m('Ox')}. Tìm giá trị nhỏ nhất của ${m('T=2MA^2+3MB^2-MC^2')}.`,(()=>{const w=[2,3,-1],P3=[A,B,C],S=w.reduce((s,k,i)=>s+k*P3[i][0],0),K=w.reduce((s,k,i)=>s+k*(P3[i][0]**2+P3[i][1]**2),0);return[K-S*S/4]})()]]})}
 // III.3 Số trung bình
 {const f=[R(2,4),R(3,5),0,R(3,5),R(2,4)];f[2]=20-f[0]-f[1]-f[3]-f[4];const tot=f.reduce((x,n,i)=>x+n*(i+5),0),t=R(6,9);
 es.push({stem:`Điểm kiểm tra của 20 học sinh: ${f.map((n,i)=>`điểm ${i+5} có ${n} em`).join(', ')}.`,it:[
@@ -161,7 +161,7 @@ const esc=x=>String(x??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function preview(){const e=makeExam('gv'+Math.random());
 const L=['1·NB','11·TH','13·NB','2·VD','3·NB','14·TH','11·NB','6·VD','7-8·NB','7-8·TH','7-8·TH','9-10·NB','9-10·TH','11·VD','12·NB','12·TH'];
 const T=[['5·NB','6·NB','6·TH','6·VD'],['11·NB','11·TH','11·TH','11·VD'],['13·NB','14·NB','14·TH','14·VD']];
-const E=[['4·NB','4·TH'],['9-10·TH','9-10·VD'],['13·TH','13·VD']],tag=x=>`<span class="tag">[Bài ${x.replace('·',' – ')}]</span>`;
+const E=[['4·NB','4·TH'],['9-10·TH','11·VD'],['13·TH','13·VD']],tag=x=>`<span class="tag">[Bài ${x.replace('·',' – ')}]</span>`;
 $('pv').innerHTML='<h2>Phần I. Trắc nghiệm (16 câu, 4 điểm)</h2>'+e.mc.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${tag(L[i])} ${x.q}${x.o.map((o,j)=>`<div>${j===x.a?'✅ ':''}${'ABCD'[j]}. ${o}</div>`).join('')}</div>`).join('')+
 '<h2>Phần II. Đúng – Sai (3 câu, 12 ý, 3 điểm)</h2>'+e.tf.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<div>${'abcd'[j]}) ${tag(T[i][j])} ${t[0]} <b>(${t[1]?'Đúng':'Sai'})</b></div>`).join('')}</div>`).join('')+
 '<h2>Phần III. Trả lời ngắn (3 câu, 6 ý, 3 điểm)</h2>'+e.es.map((x,i)=>`<div class="q"><b>Câu ${i+1}.</b> ${x.stem}${x.it.map((t,j)=>`<div>${'ab'[j]}) ${tag(E[i][j])} ${t[0]} <b>Đáp số: ${t[1].join('; ')}</b></div>`).join('')}</div>`).join('');tex($('pv'))}
@@ -175,5 +175,5 @@ if(st){if(st.done)finish();else{begin();violate()}}}
 else{$('start').hidden=true;$('gv').hidden=false;$('link').value=location.href.split(/[?#]/)[0]+'?mode=student';
 $('cp').onclick=()=>{$('link').select();document.execCommand('copy');$('cp').textContent='Đã sao chép'};
 $('try').onclick=()=>window.open($('link').value);$('new').onclick=preview;$('pr').onclick=()=>window.print();$('load').onclick=load;
-$('mt').innerHTML=['Bài|Phần I (NB/TH/VD)|Phần II (ý)|Phần III (ý)|Điểm','1. Mệnh đề|1/0/0|||0,25','2. Tập hợp|0/0/1|||0,25','3. BPT bậc nhất hai ẩn|1/0/0|||0,25','4. Hệ BPT|||1/1/0|1,00','5. Giá trị lượng giác||1/0/0||0,25','6. Hệ thức lượng|0/0/1|1/1/1||1,00','7, 8. Vectơ, tổng và hiệu|1/2/0|||0,75','9, 10. Tích với số, toạ độ|1/1/0||0/1/1|1,50','11. Tích vô hướng|1/1/1|1/2/1||1,75','12. Số gần đúng, sai số|1/1/0|||0,50','13. Xu thế trung tâm|1/0/0|1/0/0|0/1/1|1,50','14. Độ phân tán|0/1/0|1/1/1||1,00'].map(r=>'<tr>'+r.split('|').map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');preview()}
+$('mt').innerHTML=['Bài|Phần I (NB/TH/VD)|Phần II (ý)|Phần III (ý)|Điểm','1. Mệnh đề|1/0/0|||0,25','2. Tập hợp|0/0/1|||0,25','3. BPT bậc nhất hai ẩn|1/0/0|||0,25','4. Hệ BPT|||1/1/0|1,00','5. Giá trị lượng giác||1/0/0||0,25','6. Hệ thức lượng|0/0/1|1/1/1||1,00','7, 8. Vectơ, tổng và hiệu|1/2/0|||0,75','9, 10. Tích với số, toạ độ|1/1/0||0/1/0|1,00','11. Tích vô hướng|1/1/1|1/2/1|0/0/1|2,25','12. Số gần đúng, sai số|1/1/0|||0,50','13. Xu thế trung tâm|1/0/0|1/0/0|0/1/1|1,50','14. Độ phân tán|0/1/0|1/1/1||1,00'].map(r=>'<tr>'+r.split('|').map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');preview()}
 </script></body></html>
